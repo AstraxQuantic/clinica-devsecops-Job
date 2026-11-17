@@ -1,9 +1,10 @@
-  - id: sql-taint
-    languages: [javascript]
-    severity: ERROR
-    message: Dato del usuario llega a una consulta SQL concatenada (CWE-89).
-    mode: taint
-    pattern-sources:
-      - pattern: req.$FUENTE.$X
-    pattern-sinks:
-      - pattern: '"..." + $Y'
+const express = require('express');
+const mysql = require('mysql');
+const app = express();
+const db = mysql.createConnection({ host: 'localhost', user: 'clinica', database: 'clinica'
+});
+app.get('/pacientes/:id', (req, res) => {
+db.query("SELECT * FROM pacientes WHERE id = ?", [req.params.id], (err, filas) =>
+res.json(filas));
+});
+app.listen(3000);
