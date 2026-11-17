@@ -1,10 +1,9 @@
-{
-"name": "clinica-api",
-"version": "1.0.0",
-"private": true,
-"dependencies": {
-"express": "^4.21.2",
-"mysql": "^2.18.1",
-"lodash": "4.17.15",
-"minimist": "1.2.0"
-}
+  - id: sql-taint
+    languages: [javascript]
+    severity: ERROR
+    message: Dato del usuario llega a una consulta SQL concatenada (CWE-89).
+    mode: taint
+    pattern-sources:
+      - pattern: req.$FUENTE.$X
+    pattern-sinks:
+      - pattern: '"..." + $Y'
